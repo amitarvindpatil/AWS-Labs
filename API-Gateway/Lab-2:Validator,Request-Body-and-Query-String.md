@@ -3,17 +3,16 @@
 Step 1. Create Lambda a create a new Python function and use this code: Name:- Lambda-validator-demo
 
     import json
-
+    
     def lambda_handler(event, context):
-        name = event.get("name")
-        
-        if not name:
-        params = event.get('queryStringParameters',{})
-        name = params.get('name','world')
-
-        response_data = {
+        body = json.loads(event.get("body") or "{}")
+        params = event.get("queryStringParameters") or {}
+    
+        name = body.get("name") or params.get("name") or "world"
+    
+        return {
             "statusCode": 200,
-        "body": f"Request Payloads = {event}!"
+            "body": json.dumps({"message": f"Hello {name}"})
         }
 
 Step 2. Create a REST API in API Gateway
@@ -54,6 +53,7 @@ Step 4.: Create a Model
 
     3. Create and goto resouces-method request-Request-Validator:validate body,query String parameter and headers,Request Body ->
     content-type -application/json Model:- DemoRequestValidator
+
 
 Step 4: Deploy Your API
 
