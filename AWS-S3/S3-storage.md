@@ -56,7 +56,7 @@ Automatically delete:
 
 ✅ Review lifecycle via: S3 Storage Lens, AWS Cost Explorer
 
-##### Common Mistakes to Avoid:
+#### Common Mistakes to Avoid:
 
 ❌ No lifecycle on log buckets
 
@@ -66,7 +66,7 @@ Automatically delete:
 
 ❌ Lifecycle on buckets using Object Lock (restricted)
 
-#### Amazon S3 presingd url
+### Amazon S3 presingd url
 
 A pre-signed URL (Presigned URL) in Amazon S3 is a temporary, time-limited URL that lets someone upload (PUT)
  or download (GET) an S3 object without needing AWS credentials—because the URL already contains a signature
@@ -76,7 +76,7 @@ A pre-signed URL (Presigned URL) in Amazon S3 is a temporary, time-limited URL t
 - Allow users to upload directly to S3 (best for web/mobile apps) without routing large files through your server
 - Share a private file securely (valid for minutes/hours)
 
-#### Amazon s3 Object Lock
+### Amazon s3 Object Lock
 
 S3 Object Lock is a feature that helps you prevent objects from being deleted or modified for a fixed period 
 or indefinitely—this is called WORM (Write Once Read Many).
@@ -84,7 +84,7 @@ or indefinitely—this is called WORM (Write Once Read Many).
 - Regulatory compliance (finance, healthcare, audit logs)
 - Ransomware protection (prevents deletion/overwrite)
 
-#### Amazon S3 Select and Glacier 
+### Amazon S3 Select and Glacier 
 
 S3 Select allows you to retrieve only a subset of data from an object using SQL queries, instead of downloading the whole file.
 
