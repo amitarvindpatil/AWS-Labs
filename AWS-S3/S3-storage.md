@@ -34,3 +34,36 @@
 - For objects >100 MB (mandatory >5 GB)
 - aws s3 cp bigfile.zip s3://my-bucket/ --multipart-chunksize-mb 64
 
+### S3 bucket Life Cycle Management
+
+S3 Lifecycle rules automatically transition or delete objects based on age, versions, 
+or storage class—helping with cost optimization, compliance, and data hygiene.
+
+S3 Standard → Standard‑IA → Intelligent‑Tiering → Glacier → Deep Archive
+
+Automatically delete:
+- Logs, Backups, Temp files, Old snapshots
+
+### Best Practices (Enterprise‑Grade)
+✅ Use prefix‑based rules
+
+✅ Minimize overlapping rules
+
+✅ Prefer Intelligent‑Tiering for uncertain patterns
+
+✅ Always configure:
+    Noncurrent version cleanup , Abort multipart uploads
+
+✅ Review lifecycle via: S3 Storage Lens, AWS Cost Explorer
+
+##### Common Mistakes to Avoid:
+
+❌ No lifecycle on log buckets
+
+❌ Versioning enabled without cleanup
+
+❌ Glacier for frequently accessed data
+
+❌ Lifecycle on buckets using Object Lock (restricted)
+
+
