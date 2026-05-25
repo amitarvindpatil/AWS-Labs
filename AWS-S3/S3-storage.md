@@ -24,6 +24,11 @@
 7. S3 Intelligent‑Tiering
 8. S3 Express One Zone
 
+#### Bucket Version
+
+Note: once enable version we can disable it, but we can suspend it.
+default version is disabled
+
 ### Performance Improvement of buckets docs
 1. Modern S3 Prefix Design
 - S3 now automatically scales request rates per prefix.
