@@ -78,6 +78,39 @@
     2. Copy the bucket policy - replace the placeholder of Account-ID (source) and IAM Role (source), bucket arn destination
     3. paste it into bucket policy
 
+    {
+    "Version":"2012-10-17",
+    "Id":"",
+    "Statement":[
+       {
+          "Sid":"Set-permissions-for-objects",
+          "Effect":"Allow",
+          "Principal":{
+             "AWS":"arn:aws:iam::065025975285:role/service-role/s3crr_role_for_code-for-s3-replication-source-2027"
+          },
+          "Action":["s3:ReplicateObject", "s3:ReplicateDelete"],
+          "Resource":"arn:aws:s3:::code-for-s3-replication-destination-2027/*"
+       },
+       {
+          "Sid":"Set permissions on bucket",
+          "Effect":"Allow",
+          "Principal":{
+             "AWS":"arn:aws:iam::065025975285:role/service-role/s3crr_role_for_code-for-s3-replication-source-2027"
+          },
+          "Action":["s3:GetBucketVersioning", "s3:PutBucketVersioning"],
+          "Resource":"arn:aws:s3:::code-for-s3-replication-destination-2027"
+       },
+       {
+        "Sid":"1",
+        "Effect":"Allow",
+        "Principal":{"AWS":"065025975285"},
+        "Action":["s3:ObjectOwnerOverrideToBucketOwner"],
+        "Resource":"arn:aws:s3:::code-for-s3-replication-destination-2027/*/*"
+        }
+        ]
+     }
+
+    
     Step 4: 
     1. Upload file in source bucket code-for-s3-replication-source
 
