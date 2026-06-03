@@ -29,7 +29,7 @@
                 "Sid": "Statement1",
                 "Effect": "Allow",
                 "Principal": {
-                    "AWS": "arn:aws:iam::<account-id>:role/pcs_devops"
+                    "AWS": "arn:aws:iam::<account-id>:role/role_name"
                 },
                 "Action": [
                     "s3:GetObject",
