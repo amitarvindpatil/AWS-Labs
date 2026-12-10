@@ -41,23 +41,24 @@ Importent consideration
 - Monitoring alarms
 
 #### What is Cold Start and Warm Start?
-Cold start is  when lambda initialize with new execution environment before runing function
+- Cold start is  when lambda initialize with new execution environment before runing function
 
-warm start is when lambda reuses the existing initialize execution environment
+- warm start is when lambda reuses the existing initialize execution environment
 
 #### Explain Lambda Concurrency?
-Number of lambda invocation execute simulteniously
-Concurrency = request per second * average execute duration
+
+- Number of lambda invocation execute simulteniously
+- Concurrency = request per second * average execute duration
 
 #### How do you handle asynchronous processing in Lambda?
-For asynchronous workloads, i prefer AWS SQS for decoupling Services 
+- For asynchronous workloads, i prefer AWS SQS for decoupling Services 
 
-e.g.
-application sends messages to SQS. Lambda polls the queue,processing the message and store in dynamodb
+- e.g.
+- application sends messages to SQS. Lambda polls the queue,processing the message and store in dynamodb
 
 #### What happens if Lambda execution fails?
 
-i configure approprite retries , use dead letter queue or failure destination where supported, alarms.
+- i configure approprite retries , use dead letter queue or failure destination where supported, alarms.
 
 #### Your Lambda function is running slowly. How do you troubleshoot it?
 - Check cloudwatch matrics and logs
